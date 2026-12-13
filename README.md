@@ -23,8 +23,8 @@ inside the app.
 
 ## What's new in 3.1.3
 
-**macOS (Apple Silicon) is out now: [download 3.1.3](../../releases/tag/v3.1.3).**
-The Windows installer follows shortly. Until then, Windows users stay on 3.1.2.
+**Windows and macOS: [download 3.1.3](../../releases/tag/v3.1.3).**
+Already on 3.1.x? The app offers this update itself.
 
 Each change below says what was wrong and why it mattered.
 
@@ -54,6 +54,8 @@ These bugs stored a value other than the one you typed, without warning.
 - On/off tables accepted values like "2.0". They now accept only valid settings.
 - Switching tables wiped your undo history. Undo is now kept per table.
 - The first save of a map lost its name. New **Save as new map** option.
+- Typing "-2" into a cell stored +2. "1 2" was pasted as 12. Both are fixed.
+- Compare hid one-step differences in large-value tables. It now shows them.
 
 ### Maps and flashing
 This is the riskiest area: a mistake here can lose a bike's map.
@@ -67,6 +69,27 @@ This is the riskiest area: a mistake here can lose a bike's map.
   appears only after a real read-back.
 - After a failed flash and an app restart, the recovery screen forgot which
   map to re-flash. It now remembers.
+
+### Flash recovery and safety
+These make an interrupted flash recoverable instead of leaving a bike stuck.
+
+- If a flash was cut off (the app closed or crashed, or the computer lost
+  power), the erased ECU was left with **no Recover button**, because recovery
+  mode only turned on when a failure was reported. The app now records that a
+  flash is in progress, and recovery turns on the next time it starts. The Maps
+  page also has a new "ECU silent after an interrupted flash?" entry.
+- If an hours or key-cycle write failed after the erase, the app reported the
+  ECU as fine and cleared recovery mode. It now stays in recovery.
+- The firmware saved to retry that write could be re-used later, after the ECU
+  had been flashed with something else. It is now discarded as soon as anything
+  else is written to the ECU.
+- Recovery could offer a map whose upload you had declined. It now offers only
+  a map whose upload actually started, and refuses a map file that has been
+  moved or deleted.
+- Variant detection could invent a variant from stray text, so the safety
+  check compared against the wrong one. It now reads only the real ID fields.
+- ECU reads saved before 3.1.3 lost their protection when you edited their
+  notes. They keep it now.
 
 ### Live data and logging
 Logs you could not trust for tuning.
@@ -105,5 +128,11 @@ The app reported success when the action had failed.
   the app inside was signed, so Gatekeeper's check on the disk image failed.
 - Every launch logged a warning about the button component, and a missing
   license was logged 11 times. Both are fixed.
-- 700 automated tests pass. Each fix above has its own test.
+- Live-data timestamps on Windows were off by up to 9 ms per frame (the
+  Windows clock only steps every 15.6 ms). They are now accurate.
+- Holding Enter on a button clicked it repeatedly. Error messages could be
+  dropped. Both are fixed.
+- Exporting a map could overwrite an existing file of the same name without
+  asking. It now asks.
+- 711 automated tests pass. Each fix above has its own test.
 - **Not yet tested on a bike with a real cable.**
