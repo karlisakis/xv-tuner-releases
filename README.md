@@ -18,3 +18,92 @@ Updates are digitally signed and verified by the app before they are installed.
 
 Support: support@xvtuner.com — or use **Tools → Diagnostics → Report Issue**
 inside the app.
+
+---
+
+## What's new in 3.1.3
+
+**macOS (Apple Silicon) is out now: [download 3.1.3](../../releases/tag/v3.1.3).**
+The Windows installer follows shortly. Until then, Windows users stay on 3.1.2.
+
+Each change below says what was wrong and why it mattered.
+
+### Map Editor: comparing maps
+Testers could not tell what the compare numbers meant.
+
+- **The difference now states its direction.** The screen used to show a blue
+  "-3" without saying which way it went, so it could be read either way. It now
+  says it in words ("Diff = My Tune − Stock") with a colour legend, numbers
+  carry a sign (+2.0), and a **Swap** button reverses the comparison.
+- **Percentages on ignition tables are now meaningful.** 2°→6° used to show
+  "+200%" while 50°→54° showed "+8%". Degree and offset tables now show the
+  change as a % of the table's range.
+- **The 3D and 2D views follow compare mode.** They always drew the loaded
+  map, even when you were comparing.
+- **Maps are shown by name.** A 64-character file fingerprint used to appear
+  instead and pushed toolbar buttons off the window.
+
+### Map Editor: editing
+These bugs stored a value other than the one you typed, without warning.
+
+- A decimal comma broke edits: Multiply "0,95" set every cell to 0, and "12,5"
+  was stored as 12. Comma and dot now both work, and invalid input is refused
+  with a message.
+- Interpolate spaced values by cell count and ignored the RPM and throttle
+  axis. It now follows the axis.
+- On/off tables accepted values like "2.0". They now accept only valid settings.
+- Switching tables wiped your undo history. Undo is now kept per table.
+- The first save of a map lost its name. New **Save as new map** option.
+
+### Maps and flashing
+This is the riskiest area: a mistake here can lose a bike's map.
+
+- Renaming a map read from the ECU let Save overwrite the bike's **only
+  original map**. The first save of an ECU read now always creates a new map.
+- **Upload Anyway** accepted one warning and silently skipped the rest,
+  including the solenoid-wiring check. It now lists every warning, and the
+  wiring check is never skipped.
+- "Map written and verified" could appear when no read-back had run. It now
+  appears only after a real read-back.
+- After a failed flash and an app restart, the recovery screen forgot which
+  map to re-flash. It now remembers.
+
+### Live data and logging
+Logs you could not trust for tuning.
+
+- Settings → "Log STF Data" wrote empty files.
+- Stock-firmware bikes showed a fake "-128" fuel correction (and other
+  WRD-only values) decoded from empty data. These now show "n/a".
+- A recording started in the same second as the previous one overwrote it.
+- Rows from one batch shared a timestamp, and screen stalls looked like data
+  gaps. Each row now has the time its frame arrived, and data reaches the disk
+  every 0.25 s.
+- In replay, the cursor showed the **next** sample's value. It now shows the
+  value at the cursor.
+
+### Tools
+The app reported success when the action had failed.
+
+- "Fault codes cleared" appeared while codes were still present, and a failed
+  fault read got a green ✓. Both now report the real outcome and the reason.
+- ECU buttons stayed active during live data, then failed or hung. They are
+  now disabled, with the reason shown.
+- Identity **Read Back** compared against values in the app's own memory. It
+  now reads hours and key cycles back from the ECU.
+- **Retry** after a failed hours / key-cycle write re-read the ECU, which had
+  already been erased. It now re-flashes the firmware saved before the write.
+- The TPS wizard never told you to reset the idle screw and throttle cable.
+- Write Settings froze the window for 2–4 seconds. It no longer does.
+- Engine hours could show one minute low (10h 59m as 10h 58m).
+- Keyboard: Tab, Space/Enter and Esc now work in Tools.
+- A second message no longer replaces the first: messages queue.
+- **Send Report** never sent anything. It is now **Create Report** and tells
+  you where to send the file.
+
+### Installer and quality
+- **The macOS disk image is now signed** as well as notarized. In 3.1.2 only
+  the app inside was signed, so Gatekeeper's check on the disk image failed.
+- Every launch logged a warning about the button component, and a missing
+  license was logged 11 times. Both are fixed.
+- 700 automated tests pass. Each fix above has its own test.
+- **Not yet tested on a bike with a real cable.**
