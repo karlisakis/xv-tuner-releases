@@ -26,6 +26,10 @@ inside the app.
 **Windows and macOS: [download 3.1.4](../../releases/tag/v3.1.4).**
 Already on 3.1.x? The app offers this update itself.
 
+Downloaded 3.1.4 for Mac before 28 December 2026, 23:01 (Riga time)? Please download and install it again. The new file fixes **+ Add gauge**, which did not work while live data was running. The app does not offer this by itself, because the version number is the same.
+
+**Windows:** the installer with the same fix follows shortly. The current one still has the fault: stop live data before you change gauges.
+
 This version is tested in software and against our ECU simulator. Live tuning with the engine running has not been confirmed on a bike yet. If you try it, please tell us how it went: support@xvtuner.com.
 
 ### Live tuning while live data runs
@@ -35,6 +39,7 @@ This version is tested in software and against our ECU simulator. Live tuning wi
 
 ### Live Data page
 - Choose your own gauges: 1 to 8, in any order. The layout is remembered.
+- Each gauge shows its value and a live graph of the last 1 to 30 minutes.
 - Values are grouped into Engine, Front cylinder and Rear cylinder. Rarely used channels are under **Advanced channels**.
 - Fuel trims are shown in exact ECU steps. The % next to them is an approximation, not yet confirmed on a bike.
 - **Reset All** under Cylinder Offsets no longer resets Fuel Offset and Idle Fuel Trim as well.
@@ -42,7 +47,7 @@ This version is tested in software and against our ECU simulator. Live tuning wi
 
 ### Tools
 - TPS wizard: Cancel never writes. It shows the live throttle reading, and unusual values need an explicit "Write anyway".
-- Engine hours and key cycles can also be edited on firmware C1XVT_39, and more than once. On other firmware the app explains how to send us a read so we can add it.
+- Engine hours and key cycles can also be edited on firmware C1XVT_39, and more than once.
 - The upload counter says "Not recorded by this ECU" when the ECU keeps no count.
 
 ### Maps and Map Editor
@@ -50,6 +55,8 @@ This version is tested in software and against our ECU simulator. Live tuning wi
 - Read from ECU asks first and can be cancelled.
 - Compare works between different firmware versions and says which tables cannot be compared.
 - You can no longer type into Diff or % cells by mistake.
+- Edits in the raw hex view can be undone.
+- Escape closes every dialog.
 
 ### Reliability
 - Windows: more exact cable timing. A late or slow ECU reply could be cut short or mistaken for the next answer, which showed up as checksum errors or "UNKNOWN".
