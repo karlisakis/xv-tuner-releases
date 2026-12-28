@@ -21,6 +21,46 @@ inside the app.
 
 ---
 
+## What's new in 3.1.4
+
+**Windows and macOS: [download 3.1.4](../../releases/tag/v3.1.4).**
+Already on 3.1.x? The app offers this update itself.
+
+This version is tested in software and against our ECU simulator. Live tuning with the engine running has not been confirmed on a bike yet. If you try it, please tell us how it went: support@xvtuner.com.
+
+### Live tuning while live data runs
+- Cylinder Offsets, Idle Fuel Trim and Fuel Offset can be changed while live data is streaming or recording. Each change pauses the stream for a moment, writes, reads the value back from the ECU and resumes. The recording carries on.
+- If the ECU will not pause, nothing is written and the app says so.
+- Fixed: tuning stayed locked after stopping a recording and live data with the engine running.
+
+### Live Data page
+- Choose your own gauges: 1 to 8, in any order. The layout is remembered.
+- Values are grouped into Engine, Front cylinder and Rear cylinder. Rarely used channels are under **Advanced channels**.
+- Fuel trims are shown in exact ECU steps. The % next to them is an approximation, not yet confirmed on a bike.
+- **Reset All** under Cylinder Offsets no longer resets Fuel Offset and Idle Fuel Trim as well.
+- Stopping no longer hangs on "Stopping…" when the ECU keeps sending.
+
+### Tools
+- TPS wizard: Cancel never writes. It shows the live throttle reading, and unusual values need an explicit "Write anyway".
+- Engine hours and key cycles can also be edited on firmware C1XVT_39, and more than once. On other firmware the app explains how to send us a read so we can add it.
+- The upload counter says "Not recorded by this ECU" when the ECU keeps no count.
+
+### Maps and Map Editor
+- Map files are named after the map, so you can find and send them. Older files are renamed once, at the next start.
+- Read from ECU asks first and can be cancelled.
+- Compare works between different firmware versions and says which tables cannot be compared.
+- You can no longer type into Diff or % cells by mistake.
+
+### Reliability
+- Windows: more exact cable timing. A late or slow ECU reply could be cut short or mistaken for the next answer, which showed up as checksum errors or "UNKNOWN".
+- Windows: ECU backup files are saved correctly when they contain special characters.
+- A deleted map no longer comes back at the next start.
+
+### New app icon
+One clean icon everywhere, readable at small sizes.
+
+---
+
 ## What's new in 3.1.3
 
 **Windows and macOS: [download 3.1.3](../../releases/tag/v3.1.3).**
