@@ -28,7 +28,7 @@ Already on 3.1.x? The app offers this update itself.
 
 Downloaded 3.1.4 for Mac before 28 December 2026, 23:01 (Riga time)? Please download and install it again. The new file fixes **+ Add gauge**, which did not work while live data was running. The app does not offer this by itself, because the version number is the same.
 
-**Windows:** the installer with the same fix follows shortly. The current one still has the fault: stop live data before you change gauges.
+Downloaded 3.1.4 for Windows before 29 December 2026, 02:30 (Riga time)? Please download and install it again. The new installer has the same **+ Add gauge** fix.
 
 This version is tested in software and against our ECU simulator. Live tuning with the engine running has not been confirmed on a bike yet. If you try it, please tell us how it went: support@xvtuner.com.
 
